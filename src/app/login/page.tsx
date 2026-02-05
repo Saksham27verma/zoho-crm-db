@@ -5,9 +5,9 @@ import { LoginOtpForm } from "./ui";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams?: { next?: string; error?: string } | Promise<{ next?: string; error?: string }>;
+  searchParams?: Promise<{ next?: string; error?: string }>;
 }) {
-  const sp = await Promise.resolve(searchParams);
+  const sp = await (searchParams ?? Promise.resolve(undefined));
   const next = sp?.next ?? "/visitors";
   const callbackError = sp?.error ?? null;
 

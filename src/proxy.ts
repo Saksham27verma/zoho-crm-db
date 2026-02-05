@@ -3,7 +3,7 @@ import { createMiddlewareSupabaseClient } from "@/lib/supabase/middleware";
 
 const PUBLIC_PATHS = new Set<string>(["/login", "/login/callback"]);
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (
@@ -36,4 +36,3 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: ["/((?!_next/static|_next/image).*)"],
 };
-

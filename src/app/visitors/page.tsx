@@ -55,7 +55,7 @@ export default async function VisitorsPage() {
     const res = await supabase
       .from(table)
       .select(VISITORS_LIST_SELECT, { count: "exact" })
-      .order("Date_of_visit", { ascending: INITIAL_DIR === "asc", nullsFirst: false })
+      .order("Date_of_visit", { ascending: false, nullsFirst: false })
       .order("Record_Id", { ascending: true })
       .range(0, PAGE_SIZE - 1);
     if (!res.error) {
